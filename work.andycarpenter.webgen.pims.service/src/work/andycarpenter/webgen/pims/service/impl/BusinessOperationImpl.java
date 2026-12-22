@@ -20,12 +20,14 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.util.InternalEList;
 
 import work.andycarpenter.webgen.pims.base.BasePackage;
+import work.andycarpenter.webgen.pims.base.Classifier;
 import work.andycarpenter.webgen.pims.base.FormalParameter;
 import work.andycarpenter.webgen.pims.base.FormalParameterList;
 
 import work.andycarpenter.webgen.pims.base.impl.NamedElementImpl;
 
 import work.andycarpenter.webgen.pims.service.BusinessOperation;
+import work.andycarpenter.webgen.pims.service.OperationCardinality;
 import work.andycarpenter.webgen.pims.service.OperationClass;
 import work.andycarpenter.webgen.pims.service.OperationResultTypes;
 import work.andycarpenter.webgen.pims.service.Service;
@@ -43,9 +45,12 @@ import work.andycarpenter.webgen.pims.service.ServicePackage;
  *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getDefinedBy <em>Defined By</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getUses <em>Uses</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getOperationClass <em>Operation Class</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getResultCardinality <em>Result Cardinality</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getResultType <em>Result Type</em>}</li>
- *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getResultMimeType <em>Result Mime Type</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getFileMimeType <em>File Mime Type</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getFileExtension <em>File Extension</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getClassifier <em>Classifier</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.impl.BusinessOperationImpl#getExternalType <em>External Type</em>}</li>
  * </ul>
  *
  * @generated
@@ -92,6 +97,26 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	protected OperationClass operationClass = OPERATION_CLASS_EDEFAULT;
 
 	/**
+	 * The default value of the '{@link #getResultCardinality() <em>Result Cardinality</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getResultCardinality()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final OperationCardinality RESULT_CARDINALITY_EDEFAULT = OperationCardinality.ZERO;
+
+	/**
+	 * The cached value of the '{@link #getResultCardinality() <em>Result Cardinality</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getResultCardinality()
+	 * @generated
+	 * @ordered
+	 */
+	protected OperationCardinality resultCardinality = RESULT_CARDINALITY_EDEFAULT;
+
+	/**
 	 * The default value of the '{@link #getResultType() <em>Result Type</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -99,7 +124,7 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	 * @generated
 	 * @ordered
 	 */
-	protected static final OperationResultTypes RESULT_TYPE_EDEFAULT = OperationResultTypes.NONE;
+	protected static final OperationResultTypes RESULT_TYPE_EDEFAULT = OperationResultTypes.RESPONSE;
 
 	/**
 	 * The cached value of the '{@link #getResultType() <em>Result Type</em>}' attribute.
@@ -112,24 +137,24 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	protected OperationResultTypes resultType = RESULT_TYPE_EDEFAULT;
 
 	/**
-	 * The default value of the '{@link #getResultMimeType() <em>Result Mime Type</em>}' attribute.
+	 * The default value of the '{@link #getFileMimeType() <em>File Mime Type</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getResultMimeType()
+	 * @see #getFileMimeType()
 	 * @generated
 	 * @ordered
 	 */
-	protected static final String RESULT_MIME_TYPE_EDEFAULT = "";
+	protected static final String FILE_MIME_TYPE_EDEFAULT = "";
 
 	/**
-	 * The cached value of the '{@link #getResultMimeType() <em>Result Mime Type</em>}' attribute.
+	 * The cached value of the '{@link #getFileMimeType() <em>File Mime Type</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getResultMimeType()
+	 * @see #getFileMimeType()
 	 * @generated
 	 * @ordered
 	 */
-	protected String resultMimeType = RESULT_MIME_TYPE_EDEFAULT;
+	protected String fileMimeType = FILE_MIME_TYPE_EDEFAULT;
 
 	/**
 	 * The default value of the '{@link #getFileExtension() <em>File Extension</em>}' attribute.
@@ -150,6 +175,36 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	 * @ordered
 	 */
 	protected String fileExtension = FILE_EXTENSION_EDEFAULT;
+
+	/**
+	 * The cached value of the '{@link #getClassifier() <em>Classifier</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getClassifier()
+	 * @generated
+	 * @ordered
+	 */
+	protected Classifier classifier;
+
+	/**
+	 * The default value of the '{@link #getExternalType() <em>External Type</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getExternalType()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final String EXTERNAL_TYPE_EDEFAULT = null;
+
+	/**
+	 * The cached value of the '{@link #getExternalType() <em>External Type</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getExternalType()
+	 * @generated
+	 * @ordered
+	 */
+	protected String externalType = EXTERNAL_TYPE_EDEFAULT;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -268,6 +323,29 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	 * @generated
 	 */
 	@Override
+	public OperationCardinality getResultCardinality() {
+		return resultCardinality;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setResultCardinality(OperationCardinality newResultCardinality) {
+		OperationCardinality oldResultCardinality = resultCardinality;
+		resultCardinality = newResultCardinality == null ? RESULT_CARDINALITY_EDEFAULT : newResultCardinality;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ServicePackage.BUSINESS_OPERATION__RESULT_CARDINALITY, oldResultCardinality, resultCardinality));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public OperationResultTypes getResultType() {
 		return resultType;
 	}
@@ -291,8 +369,8 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	 * @generated
 	 */
 	@Override
-	public String getResultMimeType() {
-		return resultMimeType;
+	public String getFileMimeType() {
+		return fileMimeType;
 	}
 
 	/**
@@ -301,11 +379,11 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 	 * @generated
 	 */
 	@Override
-	public void setResultMimeType(String newResultMimeType) {
-		String oldResultMimeType = resultMimeType;
-		resultMimeType = newResultMimeType;
+	public void setFileMimeType(String newFileMimeType) {
+		String oldFileMimeType = fileMimeType;
+		fileMimeType = newFileMimeType;
 		if (eNotificationRequired())
-			eNotify(new ENotificationImpl(this, Notification.SET, ServicePackage.BUSINESS_OPERATION__RESULT_MIME_TYPE, oldResultMimeType, resultMimeType));
+			eNotify(new ENotificationImpl(this, Notification.SET, ServicePackage.BUSINESS_OPERATION__FILE_MIME_TYPE, oldFileMimeType, fileMimeType));
 	}
 
 	/**
@@ -329,6 +407,69 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 		fileExtension = newFileExtension;
 		if (eNotificationRequired())
 			eNotify(new ENotificationImpl(this, Notification.SET, ServicePackage.BUSINESS_OPERATION__FILE_EXTENSION, oldFileExtension, fileExtension));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Classifier getClassifier() {
+		if (classifier != null && classifier.eIsProxy()) {
+			InternalEObject oldClassifier = (InternalEObject)classifier;
+			classifier = (Classifier)eResolveProxy(oldClassifier);
+			if (classifier != oldClassifier) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, ServicePackage.BUSINESS_OPERATION__CLASSIFIER, oldClassifier, classifier));
+			}
+		}
+		return classifier;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Classifier basicGetClassifier() {
+		return classifier;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setClassifier(Classifier newClassifier) {
+		Classifier oldClassifier = classifier;
+		classifier = newClassifier;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ServicePackage.BUSINESS_OPERATION__CLASSIFIER, oldClassifier, classifier));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public String getExternalType() {
+		return externalType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setExternalType(String newExternalType) {
+		String oldExternalType = externalType;
+		externalType = newExternalType;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, ServicePackage.BUSINESS_OPERATION__EXTERNAL_TYPE, oldExternalType, externalType));
 	}
 
 	/**
@@ -396,12 +537,19 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 				return getUses();
 			case ServicePackage.BUSINESS_OPERATION__OPERATION_CLASS:
 				return getOperationClass();
+			case ServicePackage.BUSINESS_OPERATION__RESULT_CARDINALITY:
+				return getResultCardinality();
 			case ServicePackage.BUSINESS_OPERATION__RESULT_TYPE:
 				return getResultType();
-			case ServicePackage.BUSINESS_OPERATION__RESULT_MIME_TYPE:
-				return getResultMimeType();
+			case ServicePackage.BUSINESS_OPERATION__FILE_MIME_TYPE:
+				return getFileMimeType();
 			case ServicePackage.BUSINESS_OPERATION__FILE_EXTENSION:
 				return getFileExtension();
+			case ServicePackage.BUSINESS_OPERATION__CLASSIFIER:
+				if (resolve) return getClassifier();
+				return basicGetClassifier();
+			case ServicePackage.BUSINESS_OPERATION__EXTERNAL_TYPE:
+				return getExternalType();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -429,14 +577,23 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 			case ServicePackage.BUSINESS_OPERATION__OPERATION_CLASS:
 				setOperationClass((OperationClass)newValue);
 				return;
+			case ServicePackage.BUSINESS_OPERATION__RESULT_CARDINALITY:
+				setResultCardinality((OperationCardinality)newValue);
+				return;
 			case ServicePackage.BUSINESS_OPERATION__RESULT_TYPE:
 				setResultType((OperationResultTypes)newValue);
 				return;
-			case ServicePackage.BUSINESS_OPERATION__RESULT_MIME_TYPE:
-				setResultMimeType((String)newValue);
+			case ServicePackage.BUSINESS_OPERATION__FILE_MIME_TYPE:
+				setFileMimeType((String)newValue);
 				return;
 			case ServicePackage.BUSINESS_OPERATION__FILE_EXTENSION:
 				setFileExtension((String)newValue);
+				return;
+			case ServicePackage.BUSINESS_OPERATION__CLASSIFIER:
+				setClassifier((Classifier)newValue);
+				return;
+			case ServicePackage.BUSINESS_OPERATION__EXTERNAL_TYPE:
+				setExternalType((String)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -462,14 +619,23 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 			case ServicePackage.BUSINESS_OPERATION__OPERATION_CLASS:
 				setOperationClass(OPERATION_CLASS_EDEFAULT);
 				return;
+			case ServicePackage.BUSINESS_OPERATION__RESULT_CARDINALITY:
+				setResultCardinality(RESULT_CARDINALITY_EDEFAULT);
+				return;
 			case ServicePackage.BUSINESS_OPERATION__RESULT_TYPE:
 				setResultType(RESULT_TYPE_EDEFAULT);
 				return;
-			case ServicePackage.BUSINESS_OPERATION__RESULT_MIME_TYPE:
-				setResultMimeType(RESULT_MIME_TYPE_EDEFAULT);
+			case ServicePackage.BUSINESS_OPERATION__FILE_MIME_TYPE:
+				setFileMimeType(FILE_MIME_TYPE_EDEFAULT);
 				return;
 			case ServicePackage.BUSINESS_OPERATION__FILE_EXTENSION:
 				setFileExtension(FILE_EXTENSION_EDEFAULT);
+				return;
+			case ServicePackage.BUSINESS_OPERATION__CLASSIFIER:
+				setClassifier((Classifier)null);
+				return;
+			case ServicePackage.BUSINESS_OPERATION__EXTERNAL_TYPE:
+				setExternalType(EXTERNAL_TYPE_EDEFAULT);
 				return;
 		}
 		super.eUnset(featureID);
@@ -491,12 +657,18 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 				return uses != null && !uses.isEmpty();
 			case ServicePackage.BUSINESS_OPERATION__OPERATION_CLASS:
 				return operationClass != OPERATION_CLASS_EDEFAULT;
+			case ServicePackage.BUSINESS_OPERATION__RESULT_CARDINALITY:
+				return resultCardinality != RESULT_CARDINALITY_EDEFAULT;
 			case ServicePackage.BUSINESS_OPERATION__RESULT_TYPE:
 				return resultType != RESULT_TYPE_EDEFAULT;
-			case ServicePackage.BUSINESS_OPERATION__RESULT_MIME_TYPE:
-				return RESULT_MIME_TYPE_EDEFAULT == null ? resultMimeType != null : !RESULT_MIME_TYPE_EDEFAULT.equals(resultMimeType);
+			case ServicePackage.BUSINESS_OPERATION__FILE_MIME_TYPE:
+				return FILE_MIME_TYPE_EDEFAULT == null ? fileMimeType != null : !FILE_MIME_TYPE_EDEFAULT.equals(fileMimeType);
 			case ServicePackage.BUSINESS_OPERATION__FILE_EXTENSION:
 				return FILE_EXTENSION_EDEFAULT == null ? fileExtension != null : !FILE_EXTENSION_EDEFAULT.equals(fileExtension);
+			case ServicePackage.BUSINESS_OPERATION__CLASSIFIER:
+				return classifier != null;
+			case ServicePackage.BUSINESS_OPERATION__EXTERNAL_TYPE:
+				return EXTERNAL_TYPE_EDEFAULT == null ? externalType != null : !EXTERNAL_TYPE_EDEFAULT.equals(externalType);
 		}
 		return super.eIsSet(featureID);
 	}
@@ -545,12 +717,16 @@ public class BusinessOperationImpl extends NamedElementImpl implements BusinessO
 		StringBuilder result = new StringBuilder(super.toString());
 		result.append(" (operationClass: ");
 		result.append(operationClass);
+		result.append(", resultCardinality: ");
+		result.append(resultCardinality);
 		result.append(", resultType: ");
 		result.append(resultType);
-		result.append(", resultMimeType: ");
-		result.append(resultMimeType);
+		result.append(", fileMimeType: ");
+		result.append(fileMimeType);
 		result.append(", fileExtension: ");
 		result.append(fileExtension);
+		result.append(", externalType: ");
+		result.append(externalType);
 		result.append(')');
 		return result.toString();
 	}

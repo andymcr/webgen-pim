@@ -77,6 +77,8 @@ public class ServiceFactoryImpl extends EFactoryImpl implements ServiceFactory {
 		switch (eDataType.getClassifierID()) {
 			case ServicePackage.OPERATION_CLASS:
 				return createOperationClassFromString(eDataType, initialValue);
+			case ServicePackage.OPERATION_CARDINALITY:
+				return createOperationCardinalityFromString(eDataType, initialValue);
 			case ServicePackage.OPERATION_RESULT_TYPES:
 				return createOperationResultTypesFromString(eDataType, initialValue);
 			default:
@@ -94,6 +96,8 @@ public class ServiceFactoryImpl extends EFactoryImpl implements ServiceFactory {
 		switch (eDataType.getClassifierID()) {
 			case ServicePackage.OPERATION_CLASS:
 				return convertOperationClassToString(eDataType, instanceValue);
+			case ServicePackage.OPERATION_CARDINALITY:
+				return convertOperationCardinalityToString(eDataType, instanceValue);
 			case ServicePackage.OPERATION_RESULT_TYPES:
 				return convertOperationResultTypesToString(eDataType, instanceValue);
 			default:
@@ -173,6 +177,26 @@ public class ServiceFactoryImpl extends EFactoryImpl implements ServiceFactory {
 	 * @generated
 	 */
 	public String convertOperationClassToString(EDataType eDataType, Object instanceValue) {
+		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public OperationCardinality createOperationCardinalityFromString(EDataType eDataType, String initialValue) {
+		OperationCardinality result = OperationCardinality.get(initialValue);
+		if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+		return result;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertOperationCardinalityToString(EDataType eDataType, Object instanceValue) {
 		return instanceValue == null ? null : instanceValue.toString();
 	}
 

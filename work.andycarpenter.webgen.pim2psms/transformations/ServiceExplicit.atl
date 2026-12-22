@@ -93,9 +93,17 @@ rule BusinessOperation {
 	to service : Service!BusinessOperation (
 		uses <- website.uses,
 		operationClass <- website.operationClass,
+		resultCardinality <- website.resultCardinality,
 		resultType <- website.resultType,
-		resultMimeType <- website.resultMimeType,
-		fileExtension <- website.fileExtension
+		fileMimeType <- website.fileMimeType,
+		fileExtension <- website.fileExtension,
+		classifier <-
+			if website.classifier.oclIsUndefined() then
+				website.classifier
+			else
+				thisModule.findOrmDataType(website.classifier.name)
+			endif,
+		externalType <- website.externalType
 	)
 }
 

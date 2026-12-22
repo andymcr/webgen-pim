@@ -4,6 +4,7 @@ package work.andycarpenter.webgen.pims.service;
 
 import org.eclipse.emf.common.util.EList;
 
+import work.andycarpenter.webgen.pims.base.Classifier;
 import work.andycarpenter.webgen.pims.base.FormalParameterList;
 import work.andycarpenter.webgen.pims.base.NamedElement;
 
@@ -19,9 +20,12 @@ import work.andycarpenter.webgen.pims.base.NamedElement;
  *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getDefinedBy <em>Defined By</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getUses <em>Uses</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getOperationClass <em>Operation Class</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultCardinality <em>Result Cardinality</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultType <em>Result Type</em>}</li>
- *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultMimeType <em>Result Mime Type</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getFileMimeType <em>File Mime Type</em>}</li>
  *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getFileExtension <em>File Extension</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getClassifier <em>Classifier</em>}</li>
+ *   <li>{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getExternalType <em>External Type</em>}</li>
  * </ul>
  *
  * @see work.andycarpenter.webgen.pims.service.ServicePackage#getBusinessOperation()
@@ -99,6 +103,31 @@ public interface BusinessOperation extends NamedElement, FormalParameterList {
 	void setOperationClass(OperationClass value);
 
 	/**
+	 * Returns the value of the '<em><b>Result Cardinality</b></em>' attribute.
+	 * The literals are from the enumeration {@link work.andycarpenter.webgen.pims.service.OperationCardinality}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Result Cardinality</em>' attribute.
+	 * @see work.andycarpenter.webgen.pims.service.OperationCardinality
+	 * @see #setResultCardinality(OperationCardinality)
+	 * @see work.andycarpenter.webgen.pims.service.ServicePackage#getBusinessOperation_ResultCardinality()
+	 * @model
+	 * @generated
+	 */
+	OperationCardinality getResultCardinality();
+
+	/**
+	 * Sets the value of the '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultCardinality <em>Result Cardinality</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Result Cardinality</em>' attribute.
+	 * @see work.andycarpenter.webgen.pims.service.OperationCardinality
+	 * @see #getResultCardinality()
+	 * @generated
+	 */
+	void setResultCardinality(OperationCardinality value);
+
+	/**
 	 * Returns the value of the '<em><b>Result Type</b></em>' attribute.
 	 * The literals are from the enumeration {@link work.andycarpenter.webgen.pims.service.OperationResultTypes}.
 	 * <!-- begin-user-doc -->
@@ -128,31 +157,27 @@ public interface BusinessOperation extends NamedElement, FormalParameterList {
 	void setResultType(OperationResultTypes value);
 
 	/**
-	 * Returns the value of the '<em><b>Result Mime Type</b></em>' attribute.
+	 * Returns the value of the '<em><b>File Mime Type</b></em>' attribute.
 	 * The default value is <code>""</code>.
 	 * <!-- begin-user-doc -->
-	 * <p>
-	 * If the meaning of the '<em>Result Mime Type</em>' attribute isn't clear,
-	 * there really should be more of a description here...
-	 * </p>
 	 * <!-- end-user-doc -->
-	 * @return the value of the '<em>Result Mime Type</em>' attribute.
-	 * @see #setResultMimeType(String)
-	 * @see work.andycarpenter.webgen.pims.service.ServicePackage#getBusinessOperation_ResultMimeType()
+	 * @return the value of the '<em>File Mime Type</em>' attribute.
+	 * @see #setFileMimeType(String)
+	 * @see work.andycarpenter.webgen.pims.service.ServicePackage#getBusinessOperation_FileMimeType()
 	 * @model default=""
 	 * @generated
 	 */
-	String getResultMimeType();
+	String getFileMimeType();
 
 	/**
-	 * Sets the value of the '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultMimeType <em>Result Mime Type</em>}' attribute.
+	 * Sets the value of the '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getFileMimeType <em>File Mime Type</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Result Mime Type</em>' attribute.
-	 * @see #getResultMimeType()
+	 * @param value the new value of the '<em>File Mime Type</em>' attribute.
+	 * @see #getFileMimeType()
 	 * @generated
 	 */
-	void setResultMimeType(String value);
+	void setFileMimeType(String value);
 
 	/**
 	 * Returns the value of the '<em><b>File Extension</b></em>' attribute.
@@ -176,5 +201,49 @@ public interface BusinessOperation extends NamedElement, FormalParameterList {
 	 * @generated
 	 */
 	void setFileExtension(String value);
+
+	/**
+	 * Returns the value of the '<em><b>Classifier</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Classifier</em>' reference.
+	 * @see #setClassifier(Classifier)
+	 * @see work.andycarpenter.webgen.pims.service.ServicePackage#getBusinessOperation_Classifier()
+	 * @model
+	 * @generated
+	 */
+	Classifier getClassifier();
+
+	/**
+	 * Sets the value of the '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getClassifier <em>Classifier</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Classifier</em>' reference.
+	 * @see #getClassifier()
+	 * @generated
+	 */
+	void setClassifier(Classifier value);
+
+	/**
+	 * Returns the value of the '<em><b>External Type</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>External Type</em>' attribute.
+	 * @see #setExternalType(String)
+	 * @see work.andycarpenter.webgen.pims.service.ServicePackage#getBusinessOperation_ExternalType()
+	 * @model
+	 * @generated
+	 */
+	String getExternalType();
+
+	/**
+	 * Sets the value of the '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getExternalType <em>External Type</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>External Type</em>' attribute.
+	 * @see #getExternalType()
+	 * @generated
+	 */
+	void setExternalType(String value);
 
 } // BusinessOperation

@@ -48,15 +48,26 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="uses" upperBound="-1" eType="#//Service"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="operationClass" lowerBound="1"
         eType="#//OperationClass"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resultCardinality" eType="#//OperationCardinality"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="resultType" lowerBound="1"
         eType="#//OperationResultTypes"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resultMimeType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fileMimeType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
         defaultValueLiteral=""/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="fileExtension" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
         defaultValueLiteral=""/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="classifier" eType="ecore:EClass ../../work.andycarpenter.webgen.pims.base/model/base.ecore#//Classifier"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="externalType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="OperationCardinality">
+    <eLiterals name="Zero"/>
+    <eLiterals name="Optional" value="1"/>
+    <eLiterals name="One" value="2"/>
+    <eLiterals name="Many" value="3"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="OperationResultTypes">
-    <eLiterals name="None" literal="None"/>
+    <eLiterals name="Response"/>
     <eLiterals name="File" value="1" literal="File"/>
+    <eLiterals name="Classifier" value="2" literal="Classifier"/>
+    <eLiterals name="External" value="3" literal="None"/>
   </eClassifiers>
 </ecore:EPackage>

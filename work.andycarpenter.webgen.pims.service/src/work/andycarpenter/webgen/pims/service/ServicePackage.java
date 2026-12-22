@@ -347,22 +347,31 @@ public interface ServicePackage extends EPackage {
 	int BUSINESS_OPERATION__OPERATION_CLASS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
+	 * The feature id for the '<em><b>Result Cardinality</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BUSINESS_OPERATION__RESULT_CARDINALITY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+
+	/**
 	 * The feature id for the '<em><b>Result Type</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BUSINESS_OPERATION__RESULT_TYPE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+	int BUSINESS_OPERATION__RESULT_TYPE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
-	 * The feature id for the '<em><b>Result Mime Type</b></em>' attribute.
+	 * The feature id for the '<em><b>File Mime Type</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BUSINESS_OPERATION__RESULT_MIME_TYPE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+	int BUSINESS_OPERATION__FILE_MIME_TYPE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>File Extension</b></em>' attribute.
@@ -371,7 +380,25 @@ public interface ServicePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int BUSINESS_OPERATION__FILE_EXTENSION = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
+	int BUSINESS_OPERATION__FILE_EXTENSION = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Classifier</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BUSINESS_OPERATION__CLASSIFIER = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 8;
+
+	/**
+	 * The feature id for the '<em><b>External Type</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BUSINESS_OPERATION__EXTERNAL_TYPE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
 
 	/**
 	 * The number of structural features of the '<em>Business Operation</em>' class.
@@ -380,7 +407,7 @@ public interface ServicePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int BUSINESS_OPERATION_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+	int BUSINESS_OPERATION_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
 
 	/**
 	 * The number of operations of the '<em>Business Operation</em>' class.
@@ -402,6 +429,16 @@ public interface ServicePackage extends EPackage {
 	int OPERATION_CLASS = 5;
 
 	/**
+	 * The meta object id for the '{@link work.andycarpenter.webgen.pims.service.OperationCardinality <em>Operation Cardinality</em>}' enum.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see work.andycarpenter.webgen.pims.service.OperationCardinality
+	 * @see work.andycarpenter.webgen.pims.service.impl.ServicePackageImpl#getOperationCardinality()
+	 * @generated
+	 */
+	int OPERATION_CARDINALITY = 6;
+
+	/**
 	 * The meta object id for the '{@link work.andycarpenter.webgen.pims.service.OperationResultTypes <em>Operation Result Types</em>}' enum.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -409,7 +446,7 @@ public interface ServicePackage extends EPackage {
 	 * @see work.andycarpenter.webgen.pims.service.impl.ServicePackageImpl#getOperationResultTypes()
 	 * @generated
 	 */
-	int OPERATION_RESULT_TYPES = 6;
+	int OPERATION_RESULT_TYPES = 7;
 
 
 	/**
@@ -606,6 +643,17 @@ public interface ServicePackage extends EPackage {
 	EAttribute getBusinessOperation_OperationClass();
 
 	/**
+	 * Returns the meta object for the attribute '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultCardinality <em>Result Cardinality</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Result Cardinality</em>'.
+	 * @see work.andycarpenter.webgen.pims.service.BusinessOperation#getResultCardinality()
+	 * @see #getBusinessOperation()
+	 * @generated
+	 */
+	EAttribute getBusinessOperation_ResultCardinality();
+
+	/**
 	 * Returns the meta object for the attribute '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultType <em>Result Type</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -617,15 +665,15 @@ public interface ServicePackage extends EPackage {
 	EAttribute getBusinessOperation_ResultType();
 
 	/**
-	 * Returns the meta object for the attribute '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getResultMimeType <em>Result Mime Type</em>}'.
+	 * Returns the meta object for the attribute '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getFileMimeType <em>File Mime Type</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Result Mime Type</em>'.
-	 * @see work.andycarpenter.webgen.pims.service.BusinessOperation#getResultMimeType()
+	 * @return the meta object for the attribute '<em>File Mime Type</em>'.
+	 * @see work.andycarpenter.webgen.pims.service.BusinessOperation#getFileMimeType()
 	 * @see #getBusinessOperation()
 	 * @generated
 	 */
-	EAttribute getBusinessOperation_ResultMimeType();
+	EAttribute getBusinessOperation_FileMimeType();
 
 	/**
 	 * Returns the meta object for the attribute '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getFileExtension <em>File Extension</em>}'.
@@ -639,6 +687,28 @@ public interface ServicePackage extends EPackage {
 	EAttribute getBusinessOperation_FileExtension();
 
 	/**
+	 * Returns the meta object for the reference '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getClassifier <em>Classifier</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Classifier</em>'.
+	 * @see work.andycarpenter.webgen.pims.service.BusinessOperation#getClassifier()
+	 * @see #getBusinessOperation()
+	 * @generated
+	 */
+	EReference getBusinessOperation_Classifier();
+
+	/**
+	 * Returns the meta object for the attribute '{@link work.andycarpenter.webgen.pims.service.BusinessOperation#getExternalType <em>External Type</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>External Type</em>'.
+	 * @see work.andycarpenter.webgen.pims.service.BusinessOperation#getExternalType()
+	 * @see #getBusinessOperation()
+	 * @generated
+	 */
+	EAttribute getBusinessOperation_ExternalType();
+
+	/**
 	 * Returns the meta object for enum '{@link work.andycarpenter.webgen.pims.service.OperationClass <em>Operation Class</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -647,6 +717,16 @@ public interface ServicePackage extends EPackage {
 	 * @generated
 	 */
 	EEnum getOperationClass();
+
+	/**
+	 * Returns the meta object for enum '{@link work.andycarpenter.webgen.pims.service.OperationCardinality <em>Operation Cardinality</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for enum '<em>Operation Cardinality</em>'.
+	 * @see work.andycarpenter.webgen.pims.service.OperationCardinality
+	 * @generated
+	 */
+	EEnum getOperationCardinality();
 
 	/**
 	 * Returns the meta object for enum '{@link work.andycarpenter.webgen.pims.service.OperationResultTypes <em>Operation Result Types</em>}'.
@@ -836,6 +916,14 @@ public interface ServicePackage extends EPackage {
 		EAttribute BUSINESS_OPERATION__OPERATION_CLASS = eINSTANCE.getBusinessOperation_OperationClass();
 
 		/**
+		 * The meta object literal for the '<em><b>Result Cardinality</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute BUSINESS_OPERATION__RESULT_CARDINALITY = eINSTANCE.getBusinessOperation_ResultCardinality();
+
+		/**
 		 * The meta object literal for the '<em><b>Result Type</b></em>' attribute feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -844,12 +932,12 @@ public interface ServicePackage extends EPackage {
 		EAttribute BUSINESS_OPERATION__RESULT_TYPE = eINSTANCE.getBusinessOperation_ResultType();
 
 		/**
-		 * The meta object literal for the '<em><b>Result Mime Type</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>File Mime Type</b></em>' attribute feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute BUSINESS_OPERATION__RESULT_MIME_TYPE = eINSTANCE.getBusinessOperation_ResultMimeType();
+		EAttribute BUSINESS_OPERATION__FILE_MIME_TYPE = eINSTANCE.getBusinessOperation_FileMimeType();
 
 		/**
 		 * The meta object literal for the '<em><b>File Extension</b></em>' attribute feature.
@@ -860,6 +948,22 @@ public interface ServicePackage extends EPackage {
 		EAttribute BUSINESS_OPERATION__FILE_EXTENSION = eINSTANCE.getBusinessOperation_FileExtension();
 
 		/**
+		 * The meta object literal for the '<em><b>Classifier</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference BUSINESS_OPERATION__CLASSIFIER = eINSTANCE.getBusinessOperation_Classifier();
+
+		/**
+		 * The meta object literal for the '<em><b>External Type</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute BUSINESS_OPERATION__EXTERNAL_TYPE = eINSTANCE.getBusinessOperation_ExternalType();
+
+		/**
 		 * The meta object literal for the '{@link work.andycarpenter.webgen.pims.service.OperationClass <em>Operation Class</em>}' enum.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -868,6 +972,16 @@ public interface ServicePackage extends EPackage {
 		 * @generated
 		 */
 		EEnum OPERATION_CLASS = eINSTANCE.getOperationClass();
+
+		/**
+		 * The meta object literal for the '{@link work.andycarpenter.webgen.pims.service.OperationCardinality <em>Operation Cardinality</em>}' enum.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see work.andycarpenter.webgen.pims.service.OperationCardinality
+		 * @see work.andycarpenter.webgen.pims.service.impl.ServicePackageImpl#getOperationCardinality()
+		 * @generated
+		 */
+		EEnum OPERATION_CARDINALITY = eINSTANCE.getOperationCardinality();
 
 		/**
 		 * The meta object literal for the '{@link work.andycarpenter.webgen.pims.service.OperationResultTypes <em>Operation Result Types</em>}' enum.

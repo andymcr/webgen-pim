@@ -18,6 +18,7 @@ import work.andycarpenter.webgen.pims.persistence.PersistencePackage;
 import work.andycarpenter.webgen.pims.service.BusinessOperation;
 import work.andycarpenter.webgen.pims.service.Constant;
 import work.andycarpenter.webgen.pims.service.ConstantReference;
+import work.andycarpenter.webgen.pims.service.OperationCardinality;
 import work.andycarpenter.webgen.pims.service.OperationClass;
 import work.andycarpenter.webgen.pims.service.OperationResultTypes;
 import work.andycarpenter.webgen.pims.service.Service;
@@ -73,6 +74,13 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 	 * @generated
 	 */
 	private EEnum operationClassEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EEnum operationCardinalityEEnum = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -333,7 +341,7 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 	 * @generated
 	 */
 	@Override
-	public EAttribute getBusinessOperation_ResultType() {
+	public EAttribute getBusinessOperation_ResultCardinality() {
 		return (EAttribute)businessOperationEClass.getEStructuralFeatures().get(3);
 	}
 
@@ -343,7 +351,7 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 	 * @generated
 	 */
 	@Override
-	public EAttribute getBusinessOperation_ResultMimeType() {
+	public EAttribute getBusinessOperation_ResultType() {
 		return (EAttribute)businessOperationEClass.getEStructuralFeatures().get(4);
 	}
 
@@ -353,8 +361,38 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 	 * @generated
 	 */
 	@Override
-	public EAttribute getBusinessOperation_FileExtension() {
+	public EAttribute getBusinessOperation_FileMimeType() {
 		return (EAttribute)businessOperationEClass.getEStructuralFeatures().get(5);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getBusinessOperation_FileExtension() {
+		return (EAttribute)businessOperationEClass.getEStructuralFeatures().get(6);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getBusinessOperation_Classifier() {
+		return (EReference)businessOperationEClass.getEStructuralFeatures().get(7);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getBusinessOperation_ExternalType() {
+		return (EAttribute)businessOperationEClass.getEStructuralFeatures().get(8);
 	}
 
 	/**
@@ -365,6 +403,16 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 	@Override
 	public EEnum getOperationClass() {
 		return operationClassEEnum;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EEnum getOperationCardinality() {
+		return operationCardinalityEEnum;
 	}
 
 	/**
@@ -428,12 +476,16 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 		createEReference(businessOperationEClass, BUSINESS_OPERATION__DEFINED_BY);
 		createEReference(businessOperationEClass, BUSINESS_OPERATION__USES);
 		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__OPERATION_CLASS);
+		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__RESULT_CARDINALITY);
 		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__RESULT_TYPE);
-		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__RESULT_MIME_TYPE);
+		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__FILE_MIME_TYPE);
 		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__FILE_EXTENSION);
+		createEReference(businessOperationEClass, BUSINESS_OPERATION__CLASSIFIER);
+		createEAttribute(businessOperationEClass, BUSINESS_OPERATION__EXTERNAL_TYPE);
 
 		// Create enums
 		operationClassEEnum = createEEnum(OPERATION_CLASS);
+		operationCardinalityEEnum = createEEnum(OPERATION_CARDINALITY);
 		operationResultTypesEEnum = createEEnum(OPERATION_RESULT_TYPES);
 	}
 
@@ -499,9 +551,12 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 		initEReference(getBusinessOperation_DefinedBy(), this.getService(), this.getService_Operations(), "definedBy", null, 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getBusinessOperation_Uses(), this.getService(), null, "uses", null, 0, -1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getBusinessOperation_OperationClass(), this.getOperationClass(), "operationClass", null, 1, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getBusinessOperation_ResultCardinality(), this.getOperationCardinality(), "resultCardinality", null, 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getBusinessOperation_ResultType(), this.getOperationResultTypes(), "resultType", null, 1, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getBusinessOperation_ResultMimeType(), ecorePackage.getEString(), "resultMimeType", "", 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getBusinessOperation_FileMimeType(), ecorePackage.getEString(), "fileMimeType", "", 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getBusinessOperation_FileExtension(), ecorePackage.getEString(), "fileExtension", "", 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getBusinessOperation_Classifier(), theBasePackage.getClassifier(), null, "classifier", null, 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getBusinessOperation_ExternalType(), ecorePackage.getEString(), "externalType", null, 0, 1, BusinessOperation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		// Initialize enums and add enum literals
 		initEEnum(operationClassEEnum, OperationClass.class, "OperationClass");
@@ -509,9 +564,17 @@ public class ServicePackageImpl extends EPackageImpl implements ServicePackage {
 		addEEnumLiteral(operationClassEEnum, OperationClass.COSTLY);
 		addEEnumLiteral(operationClassEEnum, OperationClass.MODIFYING);
 
+		initEEnum(operationCardinalityEEnum, OperationCardinality.class, "OperationCardinality");
+		addEEnumLiteral(operationCardinalityEEnum, OperationCardinality.ZERO);
+		addEEnumLiteral(operationCardinalityEEnum, OperationCardinality.OPTIONAL);
+		addEEnumLiteral(operationCardinalityEEnum, OperationCardinality.ONE);
+		addEEnumLiteral(operationCardinalityEEnum, OperationCardinality.MANY);
+
 		initEEnum(operationResultTypesEEnum, OperationResultTypes.class, "OperationResultTypes");
-		addEEnumLiteral(operationResultTypesEEnum, OperationResultTypes.NONE);
+		addEEnumLiteral(operationResultTypesEEnum, OperationResultTypes.RESPONSE);
 		addEEnumLiteral(operationResultTypesEEnum, OperationResultTypes.FILE);
+		addEEnumLiteral(operationResultTypesEEnum, OperationResultTypes.CLASSIFIER);
+		addEEnumLiteral(operationResultTypesEEnum, OperationResultTypes.EXTERNAL);
 
 		// Create resource
 		createResource(eNS_URI);

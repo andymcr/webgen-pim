@@ -19,16 +19,14 @@ import org.eclipse.emf.common.util.Enumerator;
  */
 public enum OperationResultTypes implements Enumerator {
 	/**
-	 * The '<em><b>None</b></em>' literal object.
+	 * The '<em><b>Response</b></em>' literal object.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #NONE_VALUE
+	 * @see #RESPONSE_VALUE
 	 * @generated
 	 * @ordered
 	 */
-	NONE(0, "None", "None"),
-
-	/**
+	RESPONSE(0, "Response", "Response"), /**
 	 * The '<em><b>File</b></em>' literal object.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -36,22 +34,34 @@ public enum OperationResultTypes implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	FILE(1, "File", "File");
-
-	/**
-	 * The '<em><b>None</b></em>' literal value.
+	FILE(1, "File", "File"), /**
+	 * The '<em><b>Classifier</b></em>' literal object.
 	 * <!-- begin-user-doc -->
-	 * <p>
-	 * If the meaning of '<em><b>None</b></em>' literal object isn't clear,
-	 * there really should be more of a description here...
-	 * </p>
 	 * <!-- end-user-doc -->
-	 * @see #NONE
-	 * @model name="None"
+	 * @see #CLASSIFIER_VALUE
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NONE_VALUE = 0;
+	CLASSIFIER(2, "Classifier", "Classifier"), /**
+	 * The '<em><b>External</b></em>' literal object.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #EXTERNAL_VALUE
+	 * @generated
+	 * @ordered
+	 */
+	EXTERNAL(3, "External", "None");
+
+	/**
+	 * The '<em><b>Response</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #RESPONSE
+	 * @model name="Response"
+	 * @generated
+	 * @ordered
+	 */
+	public static final int RESPONSE_VALUE = 0;
 
 	/**
 	 * The '<em><b>File</b></em>' literal value.
@@ -69,6 +79,28 @@ public enum OperationResultTypes implements Enumerator {
 	public static final int FILE_VALUE = 1;
 
 	/**
+	 * The '<em><b>Classifier</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #CLASSIFIER
+	 * @model name="Classifier"
+	 * @generated
+	 * @ordered
+	 */
+	public static final int CLASSIFIER_VALUE = 2;
+
+	/**
+	 * The '<em><b>External</b></em>' literal value.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #EXTERNAL
+	 * @model name="External" literal="None"
+	 * @generated
+	 * @ordered
+	 */
+	public static final int EXTERNAL_VALUE = 3;
+
+	/**
 	 * An array of all the '<em><b>Operation Result Types</b></em>' enumerators.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -76,8 +108,10 @@ public enum OperationResultTypes implements Enumerator {
 	 */
 	private static final OperationResultTypes[] VALUES_ARRAY =
 		new OperationResultTypes[] {
-			NONE,
+			RESPONSE,
 			FILE,
+			CLASSIFIER,
+			EXTERNAL,
 		};
 
 	/**
@@ -134,8 +168,10 @@ public enum OperationResultTypes implements Enumerator {
 	 */
 	public static OperationResultTypes get(int value) {
 		switch (value) {
-			case NONE_VALUE: return NONE;
+			case RESPONSE_VALUE: return RESPONSE;
 			case FILE_VALUE: return FILE;
+			case CLASSIFIER_VALUE: return CLASSIFIER;
+			case EXTERNAL_VALUE: return EXTERNAL;
 		}
 		return null;
 	}

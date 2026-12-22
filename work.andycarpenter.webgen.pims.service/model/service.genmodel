@@ -13,9 +13,17 @@
       <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationClass/Costly"/>
       <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationClass/Modifying"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="service.ecore#//OperationCardinality">
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationCardinality/Zero"/>
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationCardinality/Optional"/>
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationCardinality/One"/>
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationCardinality/Many"/>
+    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="service.ecore#//OperationResultTypes">
-      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationResultTypes/None"/>
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationResultTypes/Response"/>
       <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationResultTypes/File"/>
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationResultTypes/Classifier"/>
+      <genEnumLiterals ecoreEnumLiteral="service.ecore#//OperationResultTypes/External"/>
     </genEnums>
     <genClasses ecoreClass="service.ecore#//Services">
       <genFeatures property="None" children="true" createChild="true" propertyCategory=""
@@ -46,9 +54,12 @@
       <genFeatures notify="false" createChild="false" propertyCategory="Business"
           propertySortChoices="true" ecoreFeature="ecore:EReference service.ecore#//BusinessOperation/uses"/>
       <genFeatures createChild="false" propertyCategory="Business" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/operationClass"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/resultCardinality"/>
       <genFeatures createChild="false" propertyCategory="Business" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/resultType"/>
-      <genFeatures createChild="false" propertyCategory="Business" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/resultMimeType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/fileMimeType"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/fileExtension"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference service.ecore#//BusinessOperation/classifier"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute service.ecore#//BusinessOperation/externalType"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

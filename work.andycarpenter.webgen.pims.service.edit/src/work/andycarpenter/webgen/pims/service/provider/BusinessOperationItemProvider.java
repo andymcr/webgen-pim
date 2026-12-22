@@ -56,9 +56,12 @@ public class BusinessOperationItemProvider extends NamedElementItemProvider {
 
 			addUsesPropertyDescriptor(object);
 			addOperationClassPropertyDescriptor(object);
+			addResultCardinalityPropertyDescriptor(object);
 			addResultTypePropertyDescriptor(object);
-			addResultMimeTypePropertyDescriptor(object);
+			addFileMimeTypePropertyDescriptor(object);
 			addFileExtensionPropertyDescriptor(object);
+			addClassifierPropertyDescriptor(object);
+			addExternalTypePropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
 	}
@@ -108,6 +111,28 @@ public class BusinessOperationItemProvider extends NamedElementItemProvider {
 	}
 
 	/**
+	 * This adds a property descriptor for the Result Cardinality feature.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void addResultCardinalityPropertyDescriptor(Object object) {
+		itemPropertyDescriptors.add
+			(createItemPropertyDescriptor
+				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
+				 getResourceLocator(),
+				 getString("_UI_BusinessOperation_resultCardinality_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_BusinessOperation_resultCardinality_feature", "_UI_BusinessOperation_type"),
+				 ServicePackage.Literals.BUSINESS_OPERATION__RESULT_CARDINALITY,
+				 true,
+				 false,
+				 false,
+				 ItemPropertyDescriptor.GENERIC_VALUE_IMAGE,
+				 null,
+				 null));
+	}
+
+	/**
 	 * This adds a property descriptor for the Result Type feature.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -130,24 +155,24 @@ public class BusinessOperationItemProvider extends NamedElementItemProvider {
 	}
 
 	/**
-	 * This adds a property descriptor for the Result Mime Type feature.
+	 * This adds a property descriptor for the File Mime Type feature.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected void addResultMimeTypePropertyDescriptor(Object object) {
+	protected void addFileMimeTypePropertyDescriptor(Object object) {
 		itemPropertyDescriptors.add
 			(createItemPropertyDescriptor
 				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
 				 getResourceLocator(),
-				 getString("_UI_BusinessOperation_resultMimeType_feature"),
-				 getString("_UI_PropertyDescriptor_description", "_UI_BusinessOperation_resultMimeType_feature", "_UI_BusinessOperation_type"),
-				 ServicePackage.Literals.BUSINESS_OPERATION__RESULT_MIME_TYPE,
+				 getString("_UI_BusinessOperation_fileMimeType_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_BusinessOperation_fileMimeType_feature", "_UI_BusinessOperation_type"),
+				 ServicePackage.Literals.BUSINESS_OPERATION__FILE_MIME_TYPE,
 				 true,
 				 false,
 				 false,
 				 ItemPropertyDescriptor.GENERIC_VALUE_IMAGE,
-				 getString("_UI_BusinessPropertyCategory"),
+				 null,
 				 null));
 	}
 
@@ -165,6 +190,50 @@ public class BusinessOperationItemProvider extends NamedElementItemProvider {
 				 getString("_UI_BusinessOperation_fileExtension_feature"),
 				 getString("_UI_PropertyDescriptor_description", "_UI_BusinessOperation_fileExtension_feature", "_UI_BusinessOperation_type"),
 				 ServicePackage.Literals.BUSINESS_OPERATION__FILE_EXTENSION,
+				 true,
+				 false,
+				 false,
+				 ItemPropertyDescriptor.GENERIC_VALUE_IMAGE,
+				 null,
+				 null));
+	}
+
+	/**
+	 * This adds a property descriptor for the Classifier feature.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void addClassifierPropertyDescriptor(Object object) {
+		itemPropertyDescriptors.add
+			(createItemPropertyDescriptor
+				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
+				 getResourceLocator(),
+				 getString("_UI_BusinessOperation_classifier_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_BusinessOperation_classifier_feature", "_UI_BusinessOperation_type"),
+				 ServicePackage.Literals.BUSINESS_OPERATION__CLASSIFIER,
+				 true,
+				 false,
+				 true,
+				 null,
+				 null,
+				 null));
+	}
+
+	/**
+	 * This adds a property descriptor for the External Type feature.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void addExternalTypePropertyDescriptor(Object object) {
+		itemPropertyDescriptors.add
+			(createItemPropertyDescriptor
+				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
+				 getResourceLocator(),
+				 getString("_UI_BusinessOperation_externalType_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_BusinessOperation_externalType_feature", "_UI_BusinessOperation_type"),
+				 ServicePackage.Literals.BUSINESS_OPERATION__EXTERNAL_TYPE,
 				 true,
 				 false,
 				 false,
@@ -242,9 +311,11 @@ public class BusinessOperationItemProvider extends NamedElementItemProvider {
 
 		switch (notification.getFeatureID(BusinessOperation.class)) {
 			case ServicePackage.BUSINESS_OPERATION__OPERATION_CLASS:
+			case ServicePackage.BUSINESS_OPERATION__RESULT_CARDINALITY:
 			case ServicePackage.BUSINESS_OPERATION__RESULT_TYPE:
-			case ServicePackage.BUSINESS_OPERATION__RESULT_MIME_TYPE:
+			case ServicePackage.BUSINESS_OPERATION__FILE_MIME_TYPE:
 			case ServicePackage.BUSINESS_OPERATION__FILE_EXTENSION:
+			case ServicePackage.BUSINESS_OPERATION__EXTERNAL_TYPE:
 				fireNotifyChanged(new ViewerNotification(notification, notification.getNotifier(), false, true));
 				return;
 			case ServicePackage.BUSINESS_OPERATION__PARAMETERS:
