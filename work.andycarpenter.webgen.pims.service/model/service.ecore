@@ -68,6 +68,6 @@
     <eLiterals name="Response"/>
     <eLiterals name="File" value="1" literal="File"/>
     <eLiterals name="Classifier" value="2" literal="Classifier"/>
-    <eLiterals name="External" value="3" literal="None"/>
+    <eLiterals name="External" value="3" literal="External"/>
   </eClassifiers>
 </ecore:EPackage>

@@ -50,7 +50,7 @@ public enum OperationResultTypes implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	EXTERNAL(3, "External", "None");
+	EXTERNAL(3, "External", "External");
 
 	/**
 	 * The '<em><b>Response</b></em>' literal value.
@@ -94,7 +94,7 @@ public enum OperationResultTypes implements Enumerator {
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @see #EXTERNAL
-	 * @model name="External" literal="None"
+	 * @model name="External"
 	 * @generated
 	 * @ordered
 	 */
