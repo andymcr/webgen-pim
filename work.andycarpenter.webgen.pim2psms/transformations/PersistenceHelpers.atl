@@ -126,7 +126,7 @@ helper context Website!DataType def: wafType() : String
 	= if self.wafType <> '' then
 			self.wafType
 		else if self.oclIsTypeOf(Website!EnumerationType) then
-			'int'
+			self.name
 		else if self.name = 'Textarea' then
 			'string'
 		else

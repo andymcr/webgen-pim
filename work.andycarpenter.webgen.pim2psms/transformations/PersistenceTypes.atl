@@ -91,7 +91,12 @@ rule DataType {
 rule EnumerationType {
 	from website : Website!EnumerationType
 	to orm : ORM!EnumerationType (
-		enumerations <- website.enumerations
+		enumerations <- website.enumerations,
+		persistentType <- website.persistentType(),
+		ormType <- website.ormType(),
+		wafType <- website.wafType(),
+		interfaceType <- website.interfaceType(),
+		validationPattern <- website.validationPattern
 	)
 }
 
